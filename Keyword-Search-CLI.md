@@ -42,7 +42,7 @@ which is a sum of all the term scores for a given document $d$ and query $q$.
 # BM25 Term Frequency
 Takes a document id and a term and outputs the term frequency with a saturation by taking into account the average length of a document. 
 
-Optional arguments include the tuneable parameters `k` (default = 1.5) and `b` (default = 0.75).
+Optional arguments include the tunable parameters `k` (default = 1.5) and `b` (default = 0.75).
 
 Example: 
 ```
@@ -121,7 +121,8 @@ Explanation:
 This command calculates the classical term frequency, which is prone to giving relevancy to longer documents and less relevancy to shorter documents. This is due to the term having a higher chance of being in a longer document and a lower chance of being in shorter document. 
 
 The BM25 rank algorithm fixes this by normalizing with respect to the document length and average document length in a given document dataset (see: BM25 TF).
-##### Build
+
+# Build
 Builds an inverted index for movies and caches the index mapping and document mapping.
 
 Example:
@@ -150,7 +151,7 @@ Output:
 	
 ```
 
-## Explanation:
+Explanation:
 A classical keyword search which does not have a score to rank results; it will simply output the **first** five results, which is not very helpful when using a very general term. 
 
 The BM25 search should be used instead for ranking.
