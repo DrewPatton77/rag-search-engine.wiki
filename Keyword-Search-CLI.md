@@ -5,7 +5,7 @@ The keyword search is best used for queries that contain no semantics (i.e., "Pu
 # BM25 Search (Best matching 25)
 Takes a query for example "dinosaur" and outputs the top results. The number of top results can be set with `--limit` (default = 5).
 
-## Example:
+Example:
 ```
 cli/keyword_search_cli.py bm25search "purple dinosaur" --limit 3
 
@@ -16,7 +16,7 @@ Output:
 
 ```
 
-## Explanation:
+Explanation:
 The command uses a ranking algorithm called bm25, which stands for best matching 25. This algorithm uses the traditional term frequency inverse document frequency (TF-IDF) score with a scaled, normalized term-frequency such that a document is averaged to find relevancy rather than length from the following equation:
 $$
 \begin{equation}
@@ -44,7 +44,7 @@ Takes a document id and a term and outputs the term frequency with a saturation 
 
 Optional arguments include the tuneable parameters `k` (default = 1.5) and `b` (default = 0.75).
 
-## Example: 
+Example: 
 ```
 Input:
 	cli/keyword_search_cli.py bm25tf 54 "dinosaur" 2 0.5
@@ -57,7 +57,7 @@ where `document id = 54` is "Jurassic Park", `term = "dinosaur"`, `k = 2`, and `
 # BM25 Inverse Document Frequency
 Takes a term and outputs the BM25 inverse document frequency score.
 
-## Example:
+Example:
 ```
 Input:
 	cli/keyword_search_cli.py bm25idf "character"
@@ -70,7 +70,7 @@ Output:
 # Term Frequency-Inverse Document Frequency (TF-IDF)
 Takes a document id and a term and outputs the TF-IDF score.
 
-## Example:
+Example:
 ```
 Input:
 	cli/keyword_search_cli.py tfidf 3142 "gun" 
@@ -84,7 +84,7 @@ where `document_id = 3142` is "The Matrix".
 # Inverse Document Frequency
 Takes a term and outputs the inverse document frequency score across the document dataset.
 
-## Example:
+Example:
 ```
 Input:
 	cli/keyword_search_cli.py idf "character"
@@ -94,7 +94,7 @@ Output:
 	
 ```
 
-## Explanation:
+Explanation:
 The classical inverse document frequency, which is calculated with:
 $$
 \text{IDF}(t) = \log\left(\frac{N}{n_{t}}\right),
@@ -107,7 +107,7 @@ The BM25 rank algorithm fixes this with a smoothing (see: BM25 IDF).
 # Term Frequency
 Takes a document id and a term and outputs the term frequency.
 
-## Example:
+Example:
 ```
 Input:
 	cli/keyword_search_cli.py tf 54 "dinosaur"
@@ -117,14 +117,14 @@ Output:
 	
 ```
 
-## Explanation:
+Explanation:
 This command calculates the classical term frequency, which is prone to giving relevancy to longer documents and less relevancy to shorter documents. This is due to the term having a higher chance of being in a longer document and a lower chance of being in shorter document. 
 
 The BM25 rank algorithm fixes this by normalizing with respect to the document length and average document length in a given document dataset (see: BM25 TF).
 ##### Build
 Builds an inverted index for movies and caches the index mapping and document mapping.
 
-## Example:
+Example:
 ```
 Input:
 	cli/keyword_search_cli.py build
@@ -136,7 +136,7 @@ Output:
 # Search
 Takes a query and outputs **first** 5 movie titles and their respective id.
 
-## Example:
+Example:
 ```
 Input:
 	cli/keyword_search_cli.py search "purple dinosaur"
