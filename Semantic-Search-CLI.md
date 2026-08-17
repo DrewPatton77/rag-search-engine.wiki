@@ -32,7 +32,7 @@ This search engine uses a vector embedding model trained for similar meaning. Ea
 The similarity score used is simply the cosine of the angle between the two embedded vectors, which was the training objective for the model used (all-MiniLM-L6-v2). For example, let $\vec{u}$ be the vector associated with the query and let $\vec{v}$ be the vector associated with a set of sentences in a given document. Then, the cosine similarity is calculated with:
 $$\cos(\theta) = \frac{\vec{u} \cdot \vec{v}}{\lvert \vec{u} \rvert \lvert \vec{v} \rvert},$$
 
-where $\theta$ is the angle between the two vectors $\vec{u}$ and $\vec{v}$, $\vec{u} \cdot \vec{v}$ is the dot product between vectors $\vec{u}$ and $\vec{v}$, and $|\cdot|$ is the norm (or length/magnitude) of a vector, where $\lvert \vec{u} \rvert = \sqrt{\sum_{i}u_{i}^2}$.
+where $\theta$ is the angle between the two vectors $\vec{u}$ and $\vec{v}$, $$\vec{u} \cdot \vec{v}$$ is the dot product between vectors $\vec{u}$ and $\vec{v}$, and $|\cdot|$ is the norm (or length/magnitude) of a vector, where $\lvert \vec{u} \rvert = \sqrt{\sum_{i}u_{i}^2}$.
 
 To get the fuller context, the document is chunked with respect to sentence structure giving a string with a maximum number of sentences joined together and overlap to provide context from the previous chunk.
 
